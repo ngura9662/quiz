@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+    </head>
+    <body>
+        <div>
+            <h2>JIBU MASWALI KWA KUCHAGUA JIBU SAHIHI</h2>
+        </div>
+        
+        <form id="quizForm">
+            <P>1 SUZA ni chuo cha kiserikali</P>
+        <label>
+            <input type="radio" name="q1" value="yes">
+            yes
+        </label>
+        <label>
+            <input type="radio" name="q1" value="no">
+            no
+        </label>
+        <p>2 Lukman ni</P>
+        <label>
+            <input type="radio" name="q2" value="mjinga">
+            mjinga
+        </label>
+        <label>
+            <input type="radio" name="q2" value="mwalimu">
+            mwalimu
+        </label>
+        <label>
+            <input type="radio" name="q2" value="chizi">
+            chizi
+        </label>
+        <P>3 Jumla ya wanafunzi wa field ni</P>
+        <label>
+            <input type="radio" name="q3" value="50+">
+            50+
+        </label>
+        <label>
+            <input type="radio" name="q3" value="40+">
+            40+
+        </label>
+        <label>
+            <input type="radio" name="q3" value="30+">
+            30+
+        </label>
+        <P>4 Mnanga ni mwalimu wa</P>
+        <label>
+            <input type="radio" name="q4" value="kilimo">
+            kilimo
+        </label>
+        <label>
+            <input type="radio" name="q4" value="programming">
+            programming
+        </label>
+        <label>
+            <input type="radio" name="q4" value="biology">
+            biology
+        </label>
+         <P>5 watu wengi darasani wanatumia laptop za kampuni ya</P>
+        <label>
+            <input type="radio" name="q5" value="hp">
+            hp
+        </label>
+        <label>
+            <input type="radio" name="q5" value="lenovo">
+            lenovo
+        </label>
+        <label>
+            <input type="radio" name="q5" value="dell">
+            dell
+        </label>
+
+        <label>
+            <input type = "radio" name="q5" value="macbook">
+            macbook
+        </label>
+        <label>
+            <input type="radio" name="q5" value="asus">
+            asus
+        </label><br>
+        <input type="button" value="Submit" onclick="checkAnswers()">
+        </form>
+        <h3 id="result"></h3>
+    </body>
+    <script>
+    function checkAnswers() {
+        let correctAnswers = {
+            q1: "yes",
+            q2: "mwalimu",
+            q3: "40+",
+            q4: "programming",
+            q5: "lenovo"
+        };
+        let score = 0;
+        for (let q in correctAnswers) {
+            let selected = document.querySelector(`input[name="${q}"]:checked`);
+            if (selected && selected.value === correctAnswers[q]) {
+                score++;
+            }
+        }
+        document.getElementById("result").textContent = `You got ${score} out of 5 correct.`;
+    }
+</script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h2 {
+            color: #333;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        input[type="button"] {
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        input[type="button"]:hover {
+            background-color: #218838;
+        }
+    </style>
+</html>
